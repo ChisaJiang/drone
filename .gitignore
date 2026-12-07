@@ -15,6 +15,9 @@
 *.lnp
 *.map
 *.lst
+*.htm
+*.sct
+*.uvoptx
 
 # Keil 输出目录
 Objects/

@@ -53,6 +53,14 @@ void MX_GPIO_Init(void)
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(IP5305T_KEY_GPIO_Port, IP5305T_KEY_Pin, GPIO_PIN_SET);
 
+  /*Configure GPIO pins : KEY_LEFT_X_Pin KEY_RIGHT_X_Pin KEY_UP_Pin KEY_RIGHT_Pin
+                           KEY_LEFT_Pin KEY_DOWN_Pin */
+  GPIO_InitStruct.Pin = KEY_LEFT_X_Pin|KEY_RIGHT_X_Pin|KEY_UP_Pin|KEY_RIGHT_Pin
+                          |KEY_LEFT_Pin|KEY_DOWN_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLUP;
+  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
   /*Configure GPIO pin : IP5305T_KEY_Pin */
   GPIO_InitStruct.Pin = IP5305T_KEY_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_OD;

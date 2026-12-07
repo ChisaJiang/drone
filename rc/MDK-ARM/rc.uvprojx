@@ -336,7 +336,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32F103xB</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F1xx/Include;../Drivers/CMSIS/Include;../Middle/FreeRTOS;../Middle/FreeRTOS/include;../Middle/FreeRTOS/portable/MemMang;../Middle/FreeRTOS/portable/RVDS/ARM_CM3;../rc_task</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F1xx/Include;../Drivers/CMSIS/Include;../Middle/FreeRTOS;../Middle/FreeRTOS/include;../Middle/FreeRTOS/portable/MemMang;../Middle/FreeRTOS/portable/RVDS/ARM_CM3;../rc_task;..\Interface\Src;..\Interface\Inc</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -664,6 +664,16 @@
               <FileName>rc_task.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\rc_task\rc_task.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Interface</GroupName>
+          <Files>
+            <File>
+              <FileName>Int_Key.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Interface\Src\Int_Key.c</FilePath>
             </File>
           </Files>
         </Group>
