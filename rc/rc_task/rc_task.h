@@ -4,6 +4,11 @@
 #include "task.h"
 #include "main.h"
 
+#include "common_types.h"
+#include "port_key.h"
+#include "port_joystick.h"
+#include "app_data.h"
+
 void Start_all_tasks(void);
 
 #endif

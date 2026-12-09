@@ -1,9 +1,9 @@
-#include "int_key.h"
+#include "port_key.h"
 
 #define DEBOUNCE_CNT    3U      // 30ms消抖
 #define LONG_TIME       800U
 
-static KEY_Status_t key[] = {
+static key_status_t key[] = {
     {KEY_LEFT_X_GPIO_Port   , KEY_LEFT_X_Pin    , 0, 0, 0, 0},
     {KEY_RIGHT_X_GPIO_Port  , KEY_RIGHT_X_Pin   , 0, 0, 0, 0},
     {KEY_UP_GPIO_Port       , KEY_UP_Pin        , 0, 0, 0, 0},
@@ -12,7 +12,7 @@ static KEY_Status_t key[] = {
     {KEY_RIGHT_GPIO_Port    , KEY_RIGHT_Pin     , 0, 0, 0, 0},
 };
 
-KEY_Type_e Key_Scan(void)
+key_type_e port_key_scan(void)
 {
     uint32_t now = HAL_GetTick();
     for (uint8_t i = 0; i < sizeof(key) / sizeof(key[0]); i++)
