@@ -1,5 +1,6 @@
 #ifndef __APP_DATA_H
 #define __APP_DATA_H
+
 #include "common_types.h"
 #include "port_key.h"
 #include "port_joystick.h"
