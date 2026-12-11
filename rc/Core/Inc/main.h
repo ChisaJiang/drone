@@ -71,6 +71,10 @@ void Error_Handler(void);
 #define KEY_DOWN_GPIO_Port GPIOB
 #define IP5305T_KEY_Pin GPIO_PIN_15
 #define IP5305T_KEY_GPIO_Port GPIOB
+#define SI24R1_NSS_Pin GPIO_PIN_15
+#define SI24R1_NSS_GPIO_Port GPIOA
+#define SI24R1_CE_Pin GPIO_PIN_7
+#define SI24R1_CE_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 

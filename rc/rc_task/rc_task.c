@@ -4,33 +4,41 @@
 rc_data_t rc_data = {0};
 
 void power_task(void *pvParameters);
-#define POWER_TASK_NAME         "Power_Task"
+#define POWER_TASK_NAME         "power_task"
 #define POWER_TASK_STACK_SIZE   128
 #define POWER_TASK_PRIORITY     4
-TaskHandle_t Power_TaskHandle;
+TaskHandle_t power_taskhandle;
 
 // 按键任务
 void key_task(void *pvParameters);
-#define KEY_TASK_NAME           "Key_Task"
+#define KEY_TASK_NAME           "key_task"
 #define KEY_TASK_STACK_SIZE     128
-#define KEY_TASK_PRIORITY       3
-TaskHandle_t Key_TaskHandle;
+#define KEY_TASK_PRIORITY       2
+TaskHandle_t key_taskhandle;
 
 // 摇杆任务
 void joystick_task(void *pvParameters);
-#define JOYSTICK_TASK_NAME          "Joystick_Task"
+#define JOYSTICK_TASK_NAME          "joystick_task"
 #define JOYSTICK_TASK_STACK_SIZE    128
-#define JOYSTICK_TASK_PRIORITY      3
-TaskHandle_t Joystick_TaskHandle;
+#define JOYSTICK_TASK_PRIORITY      2
+TaskHandle_t joystick_taskhandle;
 
+// 通讯任务
+void comm_task(void *pvParameters);
+#define COMM_TASK_NAME          "comm_task"
+#define COMM_TASK_STACK_SIZE    128
+#define COMM_TASK_PRIORITY      3
+TaskHandle_t comm_taskhandle;
 void Start_all_tasks(void)
 {
     // 初始化摇杆
     port_joystick_init();
-    
-    xTaskCreate(power_task, POWER_TASK_NAME, POWER_TASK_STACK_SIZE, NULL, POWER_TASK_PRIORITY, &Power_TaskHandle);
-    xTaskCreate(key_task, KEY_TASK_NAME, KEY_TASK_STACK_SIZE, NULL, KEY_TASK_PRIORITY, &Key_TaskHandle);
-    xTaskCreate(joystick_task, JOYSTICK_TASK_NAME, JOYSTICK_TASK_STACK_SIZE, NULL, JOYSTICK_TASK_PRIORITY, &Joystick_TaskHandle);
+    // 将 2.4G 芯片配置成发送模式
+    port_si24r1_init(TX_MODE);
+    xTaskCreate(power_task, POWER_TASK_NAME, POWER_TASK_STACK_SIZE, NULL, POWER_TASK_PRIORITY, &power_taskhandle);
+    xTaskCreate(key_task, KEY_TASK_NAME, KEY_TASK_STACK_SIZE, NULL, KEY_TASK_PRIORITY, &key_taskhandle);
+    xTaskCreate(joystick_task, JOYSTICK_TASK_NAME, JOYSTICK_TASK_STACK_SIZE, NULL, JOYSTICK_TASK_PRIORITY, &joystick_taskhandle);
+    xTaskCreate(comm_task, COMM_TASK_NAME, COMM_TASK_STACK_SIZE, NULL, COMM_TASK_PRIORITY, &comm_taskhandle);
 
     // 调度器启动
     vTaskStartScheduler();
@@ -73,3 +81,17 @@ void joystick_task(void *pvParameters)
         vTaskDelay(pdMS_TO_TICKS(200));
     }
 }
+
+
+
+void comm_task(void *pvParameters)
+{
+    printf("comm task start\n");
+
+    while (1)
+    {
+        
+    }
+}
+
+
