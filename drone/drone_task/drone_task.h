@@ -4,6 +4,9 @@
 #include "task.h"
 #include "main.h"
 
+#include "common_types.h"
+#include "port_led.h"
+#include "port_si24r1.h"
 void Start_all_tasks(void);
 
 #endif

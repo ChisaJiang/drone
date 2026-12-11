@@ -57,12 +57,16 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define SI24R1_NSS_Pin GPIO_PIN_4
+#define SI24R1_NSS_GPIO_Port GPIOA
 #define IP5305T_KEY_Pin GPIO_PIN_2
 #define IP5305T_KEY_GPIO_Port GPIOB
 #define LED4_Pin GPIO_PIN_14
 #define LED4_GPIO_Port GPIOB
 #define LED3_Pin GPIO_PIN_15
 #define LED3_GPIO_Port GPIOB
+#define SI24R1_CE_Pin GPIO_PIN_8
+#define SI24R1_CE_GPIO_Port GPIOA
 #define LED2_Pin GPIO_PIN_11
 #define LED2_GPIO_Port GPIOA
 #define LED1_Pin GPIO_PIN_12
