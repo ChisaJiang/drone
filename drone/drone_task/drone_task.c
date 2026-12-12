@@ -30,6 +30,7 @@ TaskHandle_t comm_taskhandle;
 
 void Start_all_tasks(void)
 {
+    HAL_Delay(400); // 延时 400ms 保证供电稳定
     port_si24r1_init(TX_MODE);
     xTaskCreate(power_task, POWER_TASK_NAME, POWER_TASK_STACK_SIZE, NULL, POWER_TASK_PRIORITY, &power_taskhandle);
     xTaskCreate(led_task, LED_TASK_NAME, LED_TASK_STACK_SIZE, NULL, LED_TASK_PRIORITY, &led_taskhandle);
@@ -44,9 +45,24 @@ void power_task(void *pvParameters)
     printf("power task start\n");
     while (1)
     {
-        HAL_GPIO_WritePin(IP5305T_KEY_GPIO_Port, IP5305T_KEY_Pin, GPIO_PIN_RESET);
-        vTaskDelay(100);
-        HAL_GPIO_WritePin(IP5305T_KEY_GPIO_Port, IP5305T_KEY_Pin, GPIO_PIN_SET);
+        uint32_t res = ulTaskNotifyTake(pdTRUE, 10000);
+        if (res == 0)
+        {
+            HAL_GPIO_WritePin(IP5305T_KEY_GPIO_Port, IP5305T_KEY_Pin, GPIO_PIN_RESET);
+            vTaskDelay(100);
+            HAL_GPIO_WritePin(IP5305T_KEY_GPIO_Port, IP5305T_KEY_Pin, GPIO_PIN_SET);
+        }
+        else if (res == 1)
+        {
+            HAL_GPIO_WritePin(IP5305T_KEY_GPIO_Port, IP5305T_KEY_Pin, GPIO_PIN_RESET);
+            HAL_Delay(100);
+            HAL_GPIO_WritePin(IP5305T_KEY_GPIO_Port, IP5305T_KEY_Pin, GPIO_PIN_SET);
+            HAL_Delay(500);
+            HAL_GPIO_WritePin(IP5305T_KEY_GPIO_Port, IP5305T_KEY_Pin, GPIO_PIN_RESET);
+            HAL_Delay(100);
+            HAL_GPIO_WritePin(IP5305T_KEY_GPIO_Port, IP5305T_KEY_Pin, GPIO_PIN_SET);
+        }
+       
         vTaskDelay(10000);
     }
 }
@@ -103,11 +119,13 @@ void comm_task(void *pvParameters)
     while (1)
     {
         last_tick = xTaskGetTickCount();
+        // 1. 处理遥控器的连接状态
         data_valid_e res = app_data_receive(&rc_data);
         if (res == eDATA_VALID)
         {
-            // printf("roll: %d, pitch: %d, yaw: %d, throttle: %d", rc_data.roll, rc_data.pitch, rc_data.yaw, rc_data.throttle);
+            invalid_count = 0;
             rc_status = eRC_CONNECTED;      // 遥控器连接中/成功
+            // printf("roll: %d, pitch: %d, yaw: %d, throttle: %d", rc_data.roll, rc_data.pitch, rc_data.yaw, rc_data.throttle);
         }
         else if (res == eDATA_INVALID)
         {
@@ -118,6 +136,16 @@ void comm_task(void *pvParameters)
 
             }
         }
+
+        // 2. 判断 offset 是否为 1 ， 为 1 则执行关机指令
+        if (rc_data.off == 1)
+        {
+            // 启动 power_task
+            xTaskNotifyGive(power_taskhandle);
+        }
+
+        // 3. 解锁
+        app_data_unclock(&rc_data);
 
         vTaskDelayUntil(&last_tick, 10);
     }

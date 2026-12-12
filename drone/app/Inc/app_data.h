@@ -10,5 +10,6 @@
 #define ATGUIGU_DRONE_ADDR2     0x87
 
 data_valid_e app_data_receive(rc_data_t *rcdata);
+thr_status_e app_data_unclock(rc_data_t *rcdata);
 
 #endif

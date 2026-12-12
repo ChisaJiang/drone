@@ -1,6 +1,6 @@
 #ifndef __COMMON_TYPES_H__
 #define __COMMON_TYPES_H__
-
+#include <stdint.h>
 typedef enum {
     eRC_UNCONNECTED,    // 遥控器未连接
     eRC_CONNECTED       // 遥控器已连接
@@ -17,6 +17,14 @@ typedef enum {
     eDATA_VALID,        // 数据有效
     eDATA_INVALID       // 数据无效
 } data_valid_e;
+
+typedef enum {
+    eFREE,              // 空闲
+    eMAX,               // 最大
+    eLEAVE_MAX,         // 离开最大
+    eMIN,               // 最小
+    eUNLOCK             // 解锁
+} thr_status_e;
 
 typedef struct {
     int16_t throttle;       // 油门

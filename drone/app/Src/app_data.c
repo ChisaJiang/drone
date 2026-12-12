@@ -34,3 +34,59 @@ data_valid_e app_data_receive(rc_data_t *rcdata)
     return eDATA_INVALID;
 }
 
+thr_status_e current_thr_state = eFREE;
+uint32_t enter_emax_tick = 0;
+uint32_t enter_emin_tick = 0;
+thr_status_e app_data_unclock(rc_data_t *rcdata)
+{
+    switch (current_thr_state)
+    {
+        case eFREE:
+            if (rcdata->throttle >= 900)
+            {
+                current_thr_state = eMAX;
+                enter_emax_tick = xTaskGetTickCount();
+            }
+            break;
+        case eMAX:
+            if (rcdata->throttle < 900)
+            {
+                if (xTaskGetTickCount() - enter_emax_tick >= 1000)
+                {
+                    current_thr_state = eLEAVE_MAX;
+                } 
+                else 
+                {
+                    current_thr_state = eFREE;
+                }
+            }
+            break;
+        case eLEAVE_MAX:
+            if (rcdata->throttle <= 100)
+            {
+                current_thr_state = eMIN;
+                enter_emin_tick = xTaskGetTickCount();
+            }
+            break;
+        case eMIN:
+            if (rcdata->throttle > 100)
+            {
+                if (xTaskGetTickCount() - enter_emin_tick < 1000)
+                {
+                    current_thr_state = eFREE;
+                }
+            }
+            else
+            {
+                if (xTaskGetTickCount() - enter_emin_tick >= 1000)
+                {
+                    current_thr_state = eUNLOCK;
+                }
+            }
+            break;
+        case eUNLOCK:
+            // .....
+            break;
+    }
+    return current_thr_state;
+}

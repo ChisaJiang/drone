@@ -108,5 +108,9 @@ void app_data_send(rc_data_t *rcdata)
     tx_buffer[15] = check_sum >> 8;
     tx_buffer[16] = check_sum & 0xff;
 
-    port_si24r1_txpacket(tx_buffer);
+    uint8_t res = port_si24r1_txpacket(tx_buffer);
+    if (res == TX_DS)
+    {
+        rcdata->off = 0;
+    }
 }

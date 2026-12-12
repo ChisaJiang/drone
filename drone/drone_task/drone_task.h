@@ -7,6 +7,7 @@
 #include "common_types.h"
 #include "port_led.h"
 #include "port_si24r1.h"
+#include "app_data.h"
 void Start_all_tasks(void);
 
 #endif
