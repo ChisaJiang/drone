@@ -31,6 +31,7 @@ void comm_task(void *pvParameters);
 TaskHandle_t comm_taskhandle;
 void Start_all_tasks(void)
 {
+    HAL_Delay(400);
     // 初始化摇杆
     port_joystick_init();
     // 将 2.4G 芯片配置成发送模式

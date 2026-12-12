@@ -43,6 +43,17 @@ typedef struct {
     uint8_t hold_height;    // 定高信号量
 } rc_data_t;
 
+typedef struct {
+    int16_t accel_x;        // x轴加速度
+    int16_t accel_y;        // y轴加速度
+    int16_t accel_z;        // z轴加速度
+} accel_t;
+
+typedef struct {
+    int16_t gyro_x;         // x轴陀螺仪
+    int16_t gyro_y;         // y轴陀螺仪
+    int16_t gyro_z;         // z轴陀螺仪
+} gyro_t;
 
 
 #endif

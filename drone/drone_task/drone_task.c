@@ -28,10 +28,19 @@ void comm_task(void *pvParameters);
 #define COMM_TASK_PRIORITY      3
 TaskHandle_t comm_taskhandle;
 
+// 电机任务
+void motor_task(void *pvParameters);
+#define MOTOR_TASK_NAME         "motor_task"
+#define MOTOR_TASK_STACK_SIZE   128
+#define MOTOR_TASK_PRIORITY     2
+TaskHandle_t motor_taskhandle;
+
 void Start_all_tasks(void)
 {
     HAL_Delay(400); // 延时 400ms 保证供电稳定
-    port_si24r1_init(TX_MODE);
+    port_mpu6050_init();
+    port_motor_init();
+    port_si24r1_init(RX_MODE);
     xTaskCreate(power_task, POWER_TASK_NAME, POWER_TASK_STACK_SIZE, NULL, POWER_TASK_PRIORITY, &power_taskhandle);
     xTaskCreate(led_task, LED_TASK_NAME, LED_TASK_STACK_SIZE, NULL, LED_TASK_PRIORITY, &led_taskhandle);
 
@@ -62,8 +71,6 @@ void power_task(void *pvParameters)
             HAL_Delay(100);
             HAL_GPIO_WritePin(IP5305T_KEY_GPIO_Port, IP5305T_KEY_Pin, GPIO_PIN_SET);
         }
-       
-        vTaskDelay(10000);
     }
 }
 
@@ -151,3 +158,48 @@ void comm_task(void *pvParameters)
     }
 }
 
+
+void motor_task(void *pvParameters)
+{
+    printf("motor task start\n");
+    while (1)
+    {
+       if (drone_status == eDRONE_IDLE)
+        {
+            motor_left_bottom.speed = 0;
+            motor_right_bottom.speed = 0;
+            motor_left_top.speed = 0;
+            motor_right_top.speed = 0;
+        }
+        else if (drone_status == eDRONE_NORMAL)
+        {
+            // 实现一个算法 根据遥控器数据 控制飞机的姿态
+            motor_left_bottom.speed = rc_data.throttle;
+            motor_right_bottom.speed = rc_data.throttle;
+            motor_left_top.speed = rc_data.throttle;
+            motor_right_top.speed = rc_data.throttle;
+        }
+        else if (drone_status == eDRONE_HOLD_HIGHT)
+        {
+            // 再实现一个算法 将飞高度控制住
+            motor_left_bottom.speed = rc_data.throttle;
+            motor_right_bottom.speed = rc_data.throttle;
+            motor_left_top.speed = rc_data.throttle;
+            motor_right_top.speed = rc_data.throttle;
+        }
+        else if (drone_status == eDRONE_FAULT)
+        {
+            // 故障处理
+            motor_left_bottom.speed = 0;
+            motor_right_bottom.speed = 0;
+            motor_left_top.speed = 0;
+            motor_right_top.speed = 0;
+        }
+
+        port_motor_update_speed(&motor_left_bottom);
+        port_motor_update_speed(&motor_right_bottom);
+        port_motor_update_speed(&motor_left_top);
+        port_motor_update_speed(&motor_right_top);
+        vTaskDelay(10);
+    }
+}
