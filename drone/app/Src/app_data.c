@@ -90,3 +90,52 @@ thr_status_e app_data_unclock(rc_data_t *rcdata)
     }
     return current_thr_state;
 }
+
+// 无人机状态
+void app_data_process_dronestate(rc_data_t *rcdata, drone_status_e *drone_state, rc_status_e rc_state)
+{
+    switch (*drone_state)
+    {
+        case eDRONE_IDLE:
+            if (app_data_unclock(rcdata) == eUNLOCK)
+            {
+                *drone_state = eDRONE_NORMAL;
+            }
+            break;
+
+        case eDRONE_NORMAL:
+            if (rc_state == eRC_UNCONNECTED)
+            {
+                *drone_state = eDRONE_FAULT;
+            }
+            else
+            {
+                if (rcdata->hold_height == 1)
+                {
+                    *drone_state = eDRONE_HOLD_HIGHT;
+                }
+            }
+            break;
+
+        case eDRONE_HOLD_HIGHT:
+            if (rc_state == eRC_UNCONNECTED)
+            {
+                *drone_state = eDRONE_FAULT;
+            }
+            else
+            {
+                if (rcdata->hold_height == 0)
+                {
+                    *drone_state = eDRONE_NORMAL;
+                }
+            }
+            break;
+
+        case eDRONE_FAULT:
+            if (rc_state == eRC_CONNECTED)
+            {
+                *drone_state = eDRONE_NORMAL;
+            }
+            break;
+    }
+}

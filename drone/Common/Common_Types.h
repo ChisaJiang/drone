@@ -1,11 +1,16 @@
 #ifndef __COMMON_TYPES_H__
 #define __COMMON_TYPES_H__
+#include "FreeRTOS.h"
+#include "task.h"
 #include <stdint.h>
+
+// 遥控器连接状态
 typedef enum {
     eRC_UNCONNECTED,    // 遥控器未连接
     eRC_CONNECTED       // 遥控器已连接
 } rc_status_e;
 
+// 无人机状态
 typedef enum {
     eDRONE_IDLE,        // 无人机空闲/上锁
     eDRONE_NORMAL,      // 无人机正常
@@ -13,11 +18,13 @@ typedef enum {
     eDRONE_FAULT        // 无人机故障
 } drone_status_e;
 
+// 数据有效状态
 typedef enum {
     eDATA_VALID,        // 数据有效
     eDATA_INVALID       // 数据无效
 } data_valid_e;
 
+// 油门解锁状态
 typedef enum {
     eFREE,              // 空闲
     eMAX,               // 最大
@@ -26,6 +33,7 @@ typedef enum {
     eUNLOCK             // 解锁
 } thr_status_e;
 
+// 遥控器数据结构
 typedef struct {
     int16_t throttle;       // 油门
     int16_t pitch;          // 俯仰

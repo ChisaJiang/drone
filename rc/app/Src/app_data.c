@@ -76,7 +76,7 @@ void app_data_processkey(rc_data_t *rcdata)
     }
     else if (key == KEY_RIGHT_X)
     {
-        rcdata->hold_height = 1;
+        rcdata->hold_height ^= 1;
     }
 }
 

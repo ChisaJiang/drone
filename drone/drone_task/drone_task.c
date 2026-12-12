@@ -144,8 +144,8 @@ void comm_task(void *pvParameters)
             xTaskNotifyGive(power_taskhandle);
         }
 
-        // 3. 解锁
-        app_data_unclock(&rc_data);
+        // 3. 无人机状态处理
+        app_data_process_dronestate(&rc_data, &drone_status, rc_status);
 
         vTaskDelayUntil(&last_tick, 10);
     }
