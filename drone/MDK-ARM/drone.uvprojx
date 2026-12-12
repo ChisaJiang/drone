@@ -336,7 +336,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32F103xB</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F1xx/Include;../Drivers/CMSIS/Include;../Middle/FreeRTOS;../Middle/FreeRTOS/include;../Middle/FreeRTOS/portable/MemMang;../Middle/FreeRTOS/portable/RVDS/ARM_CM3;../drone_task;../common;../port/Src;../port/Inc</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F1xx/Include;../Drivers/CMSIS/Include;../Middle/FreeRTOS;../Middle/FreeRTOS/include;../Middle/FreeRTOS/portable/MemMang;../Middle/FreeRTOS/portable/RVDS/ARM_CM3;../drone_task;../common;../port/Src;../port/Inc;..\app\Src;..\app\Inc</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -768,12 +768,12 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>drone_task</GroupName>
+          <GroupName>common</GroupName>
           <Files>
             <File>
-              <FileName>drone_task.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\drone_task\drone_task.c</FilePath>
+              <FileName>common_types.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\common\common_types.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -793,12 +793,22 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>common</GroupName>
+          <GroupName>app</GroupName>
           <Files>
             <File>
-              <FileName>common_types.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\common\common_types.h</FilePath>
+              <FileName>app_data.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\app\Src\app_data.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>drone_task</GroupName>
+          <Files>
+            <File>
+              <FileName>drone_task.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\drone_task\drone_task.c</FilePath>
             </File>
           </Files>
         </Group>

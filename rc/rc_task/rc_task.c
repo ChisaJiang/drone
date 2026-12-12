@@ -78,7 +78,7 @@ void joystick_task(void *pvParameters)
     while (1)
     {
         app_data_processjoystick(&rc_data);
-        vTaskDelay(pdMS_TO_TICKS(200));
+        vTaskDelay(pdMS_TO_TICKS(10));
     }
 }
 
@@ -87,10 +87,12 @@ void joystick_task(void *pvParameters)
 void comm_task(void *pvParameters)
 {
     printf("comm task start\n");
-
+    uint32_t last_tick = xTaskGetTickCount();
     while (1)
     {
-        
+        last_tick = xTaskGetTickCount();
+        app_data_send(&rc_data);
+        vTaskDelayUntil(&last_tick, pdMS_TO_TICKS(10));
     }
 }
 

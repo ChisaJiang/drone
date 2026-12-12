@@ -610,7 +610,7 @@
   </Group>
 
   <Group>
-    <GroupName>drone_task</GroupName>
+    <GroupName>common</GroupName>
     <tvExp>1</tvExp>
     <tvExpOptDlg>0</tvExpOptDlg>
     <cbSel>0</cbSel>
@@ -618,12 +618,12 @@
     <File>
       <GroupNumber>6</GroupNumber>
       <FileNumber>34</FileNumber>
-      <FileType>1</FileType>
+      <FileType>5</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\drone_task\drone_task.c</PathWithFileName>
-      <FilenameWithoutPath>drone_task.c</FilenameWithoutPath>
+      <PathWithFileName>..\common\common_types.h</PathWithFileName>
+      <FilenameWithoutPath>common_types.h</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>
@@ -662,20 +662,40 @@
   </Group>
 
   <Group>
-    <GroupName>common</GroupName>
-    <tvExp>1</tvExp>
+    <GroupName>app</GroupName>
+    <tvExp>0</tvExp>
     <tvExpOptDlg>0</tvExpOptDlg>
     <cbSel>0</cbSel>
     <RteFlg>0</RteFlg>
     <File>
       <GroupNumber>8</GroupNumber>
       <FileNumber>37</FileNumber>
-      <FileType>5</FileType>
+      <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\common\common_types.h</PathWithFileName>
-      <FilenameWithoutPath>common_types.h</FilenameWithoutPath>
+      <PathWithFileName>..\app\Src\app_data.c</PathWithFileName>
+      <FilenameWithoutPath>app_data.c</FilenameWithoutPath>
+      <RteFlg>0</RteFlg>
+      <bShared>0</bShared>
+    </File>
+  </Group>
+
+  <Group>
+    <GroupName>drone_task</GroupName>
+    <tvExp>1</tvExp>
+    <tvExpOptDlg>0</tvExpOptDlg>
+    <cbSel>0</cbSel>
+    <RteFlg>0</RteFlg>
+    <File>
+      <GroupNumber>9</GroupNumber>
+      <FileNumber>38</FileNumber>
+      <FileType>1</FileType>
+      <tvExp>0</tvExp>
+      <tvExpOptDlg>0</tvExpOptDlg>
+      <bDave2>0</bDave2>
+      <PathWithFileName>..\drone_task\drone_task.c</PathWithFileName>
+      <FilenameWithoutPath>drone_task.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>

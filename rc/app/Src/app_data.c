@@ -9,50 +9,50 @@ int16_t pitch_adjust = 0;
 int16_t roll_adjust  = 0;
 
 
-void app_data_processjoystick(rc_data_t *rc_data)
+void app_data_processjoystick(rc_data_t *rcdata)
 {
     // fix: 临界区保护
     taskENTER_CRITICAL();
-    port_joystick_get_raw(rc_data);
+    port_joystick_get_raw(rcdata);
 
     // 解决反向问题
-    rc_data->pitch      = 4095 - rc_data->pitch;
-    rc_data->roll       = 4095 - rc_data->roll;
-    rc_data->yaw        = 4095 - rc_data->yaw;
-    rc_data->throttle   = 4095 - rc_data->throttle;
+    rcdata->pitch      = 4095 - rcdata->pitch;
+    rcdata->roll       = 4095 - rcdata->roll;
+    rcdata->yaw        = 4095 - rcdata->yaw;
+    rcdata->throttle   = 4095 - rcdata->throttle;
 
     // 值域 0-1000
-    rc_data->throttle   = rc_data->throttle * 1000 / 4095;
-    rc_data->pitch      = rc_data->pitch    * 1000 / 4095;
-    rc_data->roll       = rc_data->roll     * 1000 / 4095;
-    rc_data->yaw        = rc_data->yaw      * 1000 / 4095;
+    rcdata->throttle   = rcdata->throttle * 1000 / 4095;
+    rcdata->pitch      = rcdata->pitch    * 1000 / 4095;
+    rcdata->roll       = rcdata->roll     * 1000 / 4095;
+    rcdata->yaw        = rcdata->yaw      * 1000 / 4095;
 
     // 减去校验值
-    rc_data->throttle   -= throttle_offset;
-    rc_data->pitch      -= pitch_offset;
-    rc_data->roll       -= roll_offset;
-    rc_data->yaw        -= yaw_offset;
+    rcdata->throttle   -= throttle_offset;
+    rcdata->pitch      -= pitch_offset;
+    rcdata->roll       -= roll_offset;
+    rcdata->yaw        -= yaw_offset;
 
     // 限幅保护
-    rc_data->throttle   = LIMIT(rc_data->throttle   , 0, 1000);
-    rc_data->pitch      = LIMIT(rc_data->pitch      , 0, 1000);
-    rc_data->roll       = LIMIT(rc_data->roll       , 0, 1000);
-    rc_data->yaw        = LIMIT(rc_data->yaw        , 0, 1000);
+    rcdata->throttle   = LIMIT(rcdata->throttle   , 0, 1000);
+    rcdata->pitch      = LIMIT(rcdata->pitch      , 0, 1000);
+    rcdata->roll       = LIMIT(rcdata->roll       , 0, 1000);
+    rcdata->yaw        = LIMIT(rcdata->yaw        , 0, 1000);
     
     taskEXIT_CRITICAL();
-    //printf("throttle: %d, pitch: %d, roll: %d, yaw: %d\n", rc_data->throttle, rc_data->pitch, rc_data->roll, rc_data->yaw);
+    //printf("throttle: %d, pitch: %d, roll: %d, yaw: %d\n", rcdata->throttle, rcdata->pitch, rcdata->roll, rcdata->yaw);
 }
 
 
-void app_data_processkey(rc_data_t *rc_data)
+void app_data_processkey(rc_data_t *rcdata)
 {
     key_type_e key = port_key_scan();
     if (key == KEY_RIGHT_X_LONG)
     {
-        pitch_offset    = rc_data->pitch - 500;
-        roll_offset     = rc_data->roll  - 500;
-        yaw_offset      = rc_data->yaw   - 500;
-        throttle_offset = rc_data->throttle - 0;
+        pitch_offset    = rcdata->pitch - 500;
+        roll_offset     = rcdata->roll  - 500;
+        yaw_offset      = rcdata->yaw   - 500;
+        throttle_offset = rcdata->throttle - 0;
     } 
     else if (key == KEY_UP)
     {
@@ -72,10 +72,41 @@ void app_data_processkey(rc_data_t *rc_data)
     }
     else if (key == KEY_LEFT_X)
     {
-        rc_data->off = 1;
+        rcdata->off = 1;
     }
     else if (key == KEY_RIGHT_X)
     {
-        rc_data->hold_height = 1;
+        rcdata->hold_height = 1;
     }
+}
+
+uint8_t tx_buffer[17];
+void app_data_send(rc_data_t *rcdata)
+{
+    tx_buffer[0] = rcdata->throttle >> 8;
+    tx_buffer[1] = rcdata->throttle & 0xff;
+    tx_buffer[2] = rcdata->pitch >> 8;
+    tx_buffer[3] = rcdata->pitch & 0xff;
+    tx_buffer[4] = rcdata->roll >> 8;
+    tx_buffer[5] = rcdata->roll & 0xff;
+    tx_buffer[6] = rcdata->yaw >> 8;
+    tx_buffer[7] = rcdata->yaw & 0xff;
+    tx_buffer[8] = rcdata->off;
+    tx_buffer[9] = rcdata->hold_height;
+
+    tx_buffer[10] = ATGUIGU_DRONE_ADDR0;
+    tx_buffer[11] = ATGUIGU_DRONE_ADDR1;
+    tx_buffer[12] = ATGUIGU_DRONE_ADDR2;
+
+    uint32_t check_sum = 0;
+    for (uint8_t i = 0; i < 13; i++)
+    {
+        check_sum += tx_buffer[i];
+    }
+    tx_buffer[13] = check_sum >> 24;
+    tx_buffer[14] = check_sum >> 16;
+    tx_buffer[15] = check_sum >> 8;
+    tx_buffer[16] = check_sum & 0xff;
+
+    port_si24r1_txpacket(tx_buffer);
 }

@@ -13,5 +13,20 @@ typedef enum {
     eDRONE_FAULT        // 无人机故障
 } drone_status_e;
 
+typedef enum {
+    eDATA_VALID,        // 数据有效
+    eDATA_INVALID       // 数据无效
+} data_valid_e;
+
+typedef struct {
+    int16_t throttle;       // 油门
+    int16_t pitch;          // 俯仰
+    int16_t roll;           // 横滚
+    int16_t yaw;            // 偏航
+    uint8_t off;            // 关机信号量
+    uint8_t hold_height;    // 定高信号量
+} rc_data_t;
+
+
 
 #endif

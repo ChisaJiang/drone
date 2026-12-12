@@ -2,8 +2,9 @@
 #include <stdio.h>
 
 /* ========================================= */
-rc_status_e     RC_Status       = eRC_UNCONNECTED   ;
-drone_status_e  DRONE_Status    = eDRONE_IDLE       ;
+rc_status_e     rc_status       = eRC_UNCONNECTED   ;
+drone_status_e  drone_status    = eDRONE_IDLE       ;
+rc_data_t       rc_data;
 /* ========================================= */
 
 
@@ -17,7 +18,7 @@ TaskHandle_t power_taskhandle;
 void led_task(void *pvParameters);
 #define LED_TASK_NAME           "led_task"
 #define LED_TASK_STACK_SIZE     128
-#define LED_TASK_PRIORITY       2
+#define LED_TASK_PRIORITY       1
 TaskHandle_t led_taskhandle;
 
 // 通讯任务
@@ -56,13 +57,13 @@ void led_task(void *pvParameters)
     uint32_t botton_led_last_toggle_tick = 0;
     while (1)
     {
-        switch (RC_Status)
+        switch (rc_status)
         {
             case eRC_UNCONNECTED:   port_led_off(&led_left_top); port_led_off(&led_right_top);    break;
             case eRC_CONNECTED:     port_led_on(&led_left_top);  port_led_on(&led_right_top);     break;
         }
 
-        switch (DRONE_Status)
+        switch (drone_status)
         {
             // 定高状态：下面两个灯常亮
             case eDRONE_HOLD_HIGHT:  
@@ -97,9 +98,28 @@ void led_task(void *pvParameters)
 void comm_task(void *pvParameters)
 {
     printf("comm task start\n");
+    uint32_t last_tick = xTaskGetTickCount();
+    uint8_t invalid_count = 0;
     while (1)
     {
-        
+        last_tick = xTaskGetTickCount();
+        data_valid_e res = app_data_receive(&rc_data);
+        if (res == eDATA_VALID)
+        {
+            // printf("roll: %d, pitch: %d, yaw: %d, throttle: %d", rc_data.roll, rc_data.pitch, rc_data.yaw, rc_data.throttle);
+            rc_status = eRC_CONNECTED;      // 遥控器连接中/成功
+        }
+        else if (res == eDATA_INVALID)
+        {
+            invalid_count++;
+            if (invalid_count > 50)
+            {
+                rc_status = eRC_UNCONNECTED;   // 遥控器未连接/断开
+
+            }
+        }
+
+        vTaskDelayUntil(&last_tick, 10);
     }
 }
 

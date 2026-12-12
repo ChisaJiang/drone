@@ -127,6 +127,9 @@ void port_si24r1_rx_mode(void)
 	port_si24r1_write_reg(SI24R1_WRITE_REG + RF_SETUP, 0x0f);            						// 数据传输率2Mbps，发射功率7dBm
 	port_si24r1_write_reg(SI24R1_WRITE_REG + CONFIG, 0x0f);              						// CRC使能，16位CRC校验，上电，接收模式
 	port_si24r1_write_reg(SI24R1_WRITE_REG + STATUS, 0xff);  												//清除所有的中断标志位
+	
+	// TODO: 解决硬件bug，烧录后接收数据会出错
+	port_si24r1_write_reg(FLUSH_RX, 0xff);
 	SI24R1_CE_HIGH;                                            									// 拉高CE启动接收设备
 }						
 
